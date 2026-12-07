@@ -1,0 +1,94 @@
+{
+ "topics": [
+  {
+   "id": "bleeding",
+   "title": {
+    "en": "Severe bleeding"
+   },
+   "steps": {
+    "en": [
+     "Call 112 if bleeding is heavy.",
+     "Press firmly on the wound with a clean cloth or clothing.",
+     "If the cloth soaks through, add more on top. Do not remove it.",
+     "Raise the injured limb if you can, and keep pressing until help arrives.",
+     "Do not pull out objects stuck in the wound."
+    ]
+   }
+  },
+  {
+   "id": "burns",
+   "title": {
+    "en": "Burns"
+   },
+   "steps": {
+    "en": [
+     "Cool the burn under cool running water for 20 minutes.",
+     "Remove rings and loose clothing near the burn, but not anything stuck to the skin.",
+     "Cover loosely with a clean, non-fluffy cloth or cling film.",
+     "Do not use ice, butter, toothpaste or oil.",
+     "Get medical help for large burns, or burns on the face, hands or genitals, and for all burns in children."
+    ]
+   }
+  },
+  {
+   "id": "choking",
+   "title": {
+    "en": "Choking"
+   },
+   "steps": {
+    "en": [
+     "If the person can cough or speak, encourage them to keep coughing.",
+     "If they cannot breathe or speak: give 5 firm back blows between the shoulder blades.",
+     "Then give 5 abdominal thrusts: stand behind them, fist above the navel, pull sharply inwards and upwards.",
+     "Alternate back blows and thrusts. Call 112.",
+     "For a baby: call 112 and use 5 back blows and 5 chest thrusts, not abdominal thrusts.",
+     "If the person becomes unresponsive, start CPR."
+    ]
+   }
+  },
+  {
+   "id": "cpr",
+   "title": {
+    "en": "Not breathing (CPR)"
+   },
+   "steps": {
+    "en": [
+     "Call 112, or ask someone nearby to call.",
+     "Lay the person on their back on a firm surface.",
+     "Push hard and fast in the centre of the chest, about 5 to 6 cm deep, 100 to 120 times a minute.",
+     "Do not stop until help arrives or the person starts breathing normally."
+    ]
+   }
+  },
+  {
+   "id": "seizure",
+   "title": {
+    "en": "Seizure"
+   },
+   "steps": {
+    "en": [
+     "Stay calm and note the time.",
+     "Clear the space around the person and cushion their head.",
+     "Do not hold them down or put anything in their mouth.",
+     "When the shaking stops, turn them onto their side.",
+     "Call 112 if it lasts over 5 minutes, repeats, they are injured or pregnant, or it is their first seizure."
+    ]
+   }
+  },
+  {
+   "id": "snakebite",
+   "title": {
+    "en": "Snake bite"
+   },
+   "steps": {
+    "en": [
+     "Call 112 and get to a hospital quickly. Antivenom is given there.",
+     "Keep the person calm and still.",
+     "Keep the bitten limb still, at about heart level. Remove rings and tight items near the bite.",
+     "Do not cut the wound, suck the venom, apply ice or tie a tight band.",
+     "Note what the snake looked like, but do not try to catch it."
+    ]
+   }
+  }
+ ]
+}

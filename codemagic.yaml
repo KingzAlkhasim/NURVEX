@@ -1,0 +1,20 @@
+workflows:
+  nurvex-android:
+    name: Nurvex Android (debug APK)
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      java: 17
+      vars:
+        API_URL: "https://site.kingxtech.name.ng/api/public/server/8912beae-c7e3-47ef-88ae-a368569aede2/api/"   # KingxTech test server (change to Render/Railway later)
+        SUPABASE_URL: "https://leiujcgrhorocpomgcpi.supabase.co"
+        SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlaXVqY2dyaG9yb2Nwb21nY3BpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1Njg3OTgsImV4cCI6MjA5ODE0NDc5OH0.mSg3e_oG6MxZu9DPg2kefVUhkKF0CgMk2VUv1TaYei0"   # public anon key only
+    scripts:
+      - name: Create Gradle wrapper if missing
+        script: |
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.7; fi
+          chmod +x gradlew
+      - name: Build debug APK
+        script: ./gradlew assembleDebug
+    artifacts:
+      - app/build/outputs/**/*.apk
