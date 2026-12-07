@@ -47,7 +47,7 @@ fun locate(ctx: Context, cb: (Location?) -> Unit) {
     val last = lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
     if (last != null && System.currentTimeMillis() - last.time < 120_000) return cb(last)
     val p = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER).firstOrNull { lm.isProviderEnabled(it) } ?: return cb(last)
-    LocationManagerCompat.getCurrentLocation(lm, p, null, ContextCompat.getMainExecutor(ctx)) { cb(it ?: last) }
+    LocationManagerCompat.getCurrentLocation(lm, p, null, ContextCompat.getMainExecutor(ctx), androidx.core.util.Consumer<Location?> { loc -> cb(loc ?: last) })
 }
 
 @Composable fun EmergencyScreen(onBack: () -> Unit) {
