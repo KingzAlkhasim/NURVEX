@@ -6,6 +6,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.location.LocationListener
+import android.os.Build
+import android.os.Looper
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -24,7 +27,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.core.location.LocationManagerCompat
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
@@ -47,7 +49,27 @@ fun locate(ctx: Context, cb: (Location?) -> Unit) {
     val last = lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
     if (last != null && System.currentTimeMillis() - last.time < 120_000) return cb(last)
     val p = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER).firstOrNull { lm.isProviderEnabled(it) } ?: return cb(last)
-    LocationManagerCompat.getCurrentLocation(lm, p, null, ContextCompat.getMainExecutor(ctx), androidx.core.util.Consumer<Location?> { loc -> cb(loc ?: last) })
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        // Use the Android framework API on Android 11+; avoids the ambiguous
+        // AndroidX LocationManagerCompat overload seen in the CI build.
+        lm.getCurrentLocation(p, null, ContextCompat.getMainExecutor(ctx)) { loc ->
+            cb(loc ?: last)
+        }
+    } else {
+        // Android 7–10 fallback: request one location update on the main thread.
+        @Suppress("DEPRECATION")
+        lm.requestSingleUpdate(p, object : LocationListener {
+            override fun onLocationChanged(location: Location) {
+                cb(location)
+            }
+            override fun onProviderDisabled(provider: String) {
+                cb(last)
+            }
+            override fun onProviderEnabled(provider: String) {}
+            @Suppress("DEPRECATION")
+            override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
+        }, Looper.getMainLooper())
+    }
 }
 
 @Composable fun EmergencyScreen(onBack: () -> Unit) {
